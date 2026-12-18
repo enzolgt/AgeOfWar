@@ -1,5 +1,6 @@
 package classes.troupes.unites;
 
+import classes.jeu.Cible;
 import classes.troupes.categories.Unite_lourde;
 
 public class Cavalier extends Unite_lourde {
