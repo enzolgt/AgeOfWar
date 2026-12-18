@@ -1,5 +1,7 @@
 package classes.jeu;
 
-public class Cible {
-
+public interface Cible {
+    double getPosition();
+    void subirDegats(int degats);
+    boolean estDetruite();
 }

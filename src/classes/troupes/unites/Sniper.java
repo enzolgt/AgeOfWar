@@ -1,35 +1,50 @@
 package classes.troupes.unites;
 
+import classes.jeu.Cible;
 import classes.troupes.categories.Unite_distance;
 
 public class Sniper extends Unite_distance {
 
-    public Sniper(int position) {
-        super(200, 60, 150, 2.5, 5, 200, 220, 100, position);
+    public Sniper(int position, int vitesse, int direction) {
+        super(200, 60, 150, 2.5, 5, 200, 220, 100, position, vitesse, direction);
     }
 
-    @Override
-    public void avancer() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'avancer'");
-    }
+
+    
 
     @Override
-    public boolean aPortee() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'aPortee'");
-    }
-
-    @Override
-    public void attaquer() {
+    public void attaquer(Cible cible) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'attaquer'");
     }
 
+
+
+
     @Override
-    public void update() {
+    public double getPosition() {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'update'");
+        throw new UnsupportedOperationException("Unimplemented method 'getPosition'");
     }
+
+
+
+
+    @Override
+    public void subirDegats(int degats) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'subirDegats'");
+    }
+
+
+
+
+    @Override
+    public boolean estDetruite() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'estDetruite'");
+    }
+
+    
     
 }
