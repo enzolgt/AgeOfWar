@@ -1,4 +1,4 @@
-package SousClassesTourelle.TfaibleCout;
+package SousClassesTourelle.FaibleCout;
 
 import SousClassesTourelle.TfaibleCout;
 

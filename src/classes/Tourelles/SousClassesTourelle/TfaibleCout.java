@@ -1,5 +1,3 @@
-import Tourelle;
-
 package SousClassesTourelle;
 
 public abstract class TfaibleCout extends Tourelle {
