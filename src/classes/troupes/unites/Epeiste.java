@@ -1,9 +1,11 @@
-package classes;
+package classes.troupes.unites;
 
-public class Clubman extends Unite_legere_melee {
+import classes.troupes.categories.Unite_legere_melee;
 
-    public Clubman(int position) {
-        super(15, 10, 50, 1.5, 2, 10, 20, 10, position);
+public class Epeiste extends Unite_legere_melee {
+
+    public Epeiste(int position) {
+        super(30, 20, 100, 1.5, 3, 10, 40, 25, position);
     }
 
     @Override

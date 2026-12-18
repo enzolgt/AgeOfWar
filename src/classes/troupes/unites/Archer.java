@@ -1,9 +1,11 @@
-package classes;
+package classes.troupes.unites;
 
-public class Sniper extends Unite_distance {
+import classes.troupes.categories.Unite_distance;
 
-    public Sniper(int position) {
-        super(200, 60, 150, 2.5, 5, 200, 220, 100, position);
+public class Archer extends Unite_distance{
+
+    public Archer(int position) {
+        super(60, 25, 80, 2.0, 4, 100, 70, 40, position);
     }
 
     @Override

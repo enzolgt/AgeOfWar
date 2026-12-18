@@ -1,9 +1,11 @@
-package classes;
+package classes.troupes.unites;
 
-public class Cavalier extends Unite_lourde {
+import classes.troupes.categories.Unite_distance;
 
-    public Cavalier(int position) {
-        super(120, 35, 160, 2.0, 5, 10, 110, 60, position);
+public class Lanceur extends Unite_distance {
+
+    public Lanceur(int position) {
+        super(30, 15, 40, 2.0, 3, 100, 35, 15, position);
     }
 
     @Override

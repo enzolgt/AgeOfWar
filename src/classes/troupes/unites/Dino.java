@@ -1,9 +1,11 @@
-package classes;
+package classes.troupes.unites;
 
-public class Archer extends Unite_distance{
+import classes.troupes.categories.Unite_lourde;
 
-    public Archer(int position) {
-        super(60, 25, 80, 2.0, 4, 100, 70, 40, position);
+public class Dino extends Unite_lourde{
+
+    public Dino(int position) {
+        super(60, 20, 90, 2.0, 4, 10, 50, 25, position);
     }
 
     @Override

@@ -1,10 +1,13 @@
-package classes;
+package classes.troupes.unites;
 
-public class Tank extends Unite_lourde{
+import classes.troupes.categories.Unite_distance;
 
-    public Tank(int position){
-        super(400, 80, 400,  2.0, 7, 10, 300, 150, position);
+public class Sniper extends Unite_distance {
+
+    public Sniper(int position) {
+        super(200, 60, 150, 2.5, 5, 200, 220, 100, position);
     }
+
     @Override
     public void avancer() {
         // TODO Auto-generated method stub
@@ -28,7 +31,5 @@ public class Tank extends Unite_lourde{
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'update'");
     }
-
-    
     
 }

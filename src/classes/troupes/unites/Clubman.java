@@ -1,9 +1,11 @@
-package classes;
+package classes.troupes.unites;
 
-public class Dino extends Unite_lourde{
+import classes.troupes.categories.Unite_legere_melee;
 
-    public Dino(int position) {
-        super(60, 20, 90, 2.0, 4, 10, 50, 25, position);
+public class Clubman extends Unite_legere_melee {
+
+    public Clubman(int position) {
+        super(15, 10, 50, 1.5, 2, 10, 20, 10, position);
     }
 
     @Override
