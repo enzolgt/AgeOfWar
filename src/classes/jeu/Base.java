@@ -1,3 +1,5 @@
+package classes.jeu;
+
 public class Base {
     private int exp;
     private int passageExp;
