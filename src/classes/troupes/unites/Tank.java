@@ -1,12 +1,12 @@
-package classes;
+package classes.troupes.unites;
 
-public class Soldat extends Unite_legere_melee {
+import classes.troupes.categories.Unite_lourde;
 
-    public Soldat(int position) {
-        super(100, 40, 200, 1.0, 3, 10, 110, 60, position);
-        //TODO Auto-generated constructor stub
+public class Tank extends Unite_lourde{
+
+    public Tank(int position){
+        super(400, 80, 400,  2.0, 7, 10, 300, 150, position);
     }
-
     @Override
     public void avancer() {
         // TODO Auto-generated method stub
@@ -30,5 +30,7 @@ public class Soldat extends Unite_legere_melee {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'update'");
     }
+
+    
     
 }

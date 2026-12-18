@@ -1,9 +1,12 @@
-package classes;
+package classes.troupes.unites;
 
-public class Epeiste extends Unite_legere_melee {
+import classes.troupes.categories.Unite_legere_melee;
 
-    public Epeiste(int position) {
-        super(30, 20, 100, 1.5, 3, 10, 40, 25, position);
+public class Soldat extends Unite_legere_melee {
+
+    public Soldat(int position) {
+        super(100, 40, 200, 1.0, 3, 10, 110, 60, position);
+        //TODO Auto-generated constructor stub
     }
 
     @Override

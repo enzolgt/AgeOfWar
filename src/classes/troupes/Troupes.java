@@ -1,4 +1,4 @@
-package classes;
+package classes.troupes;
 
 public abstract class Troupes {
     private int cout;

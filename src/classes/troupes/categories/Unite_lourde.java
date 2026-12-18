@@ -1,4 +1,6 @@
-package classes;
+package classes.troupes.categories;
+
+import classes.troupes.Troupes;
 
 public abstract class Unite_lourde extends Troupes {
 
