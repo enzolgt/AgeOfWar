@@ -1,9 +1,10 @@
 package SousClassesTourelle.TMoyenCout;
 
 import SousClassesTourelle.TmoyenCout;
+import classes.jeu.Camp;
 
 public class FrondeLourde extends TmoyenCout {
-    public FrondeLourde() {
-        super(150, 15, 0.5, 5);
+    public FrondeLourde(Camp camp, double position, double chrono) {
+        super(camp, position,150, 15, 30, 2.0, chrono);
     }
 }

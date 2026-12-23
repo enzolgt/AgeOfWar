@@ -1,21 +1,14 @@
 package classes.troupes.unites;
 
+import classes.jeu.Camp;
 import classes.jeu.Cible;
+import classes.jeu.Jeu;
 import classes.troupes.categories.Unite_legere_melee;
 
 public class Epeiste extends Unite_legere_melee {
 
-    public Epeiste(int position, int vitesse, int direction) {
-        super(30, 20, 100, 1.5, 3, 10, 40, 25, position, vitesse, direction);
-    }
-
-
-    
-
-    @Override
-    public void attaquer(Cible cible) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'attaquer'");
+    public Epeiste(Camp camp,int position, int pv, int degats, double cadence,double tempsProd, int recompenseXp, int recompenseOr) {
+        super(camp, position,30, 100, 20, 1.5, 3, 25, 40);
     }
 
 
@@ -43,6 +36,15 @@ public class Epeiste extends Unite_legere_melee {
     public boolean estDetruite() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'estDetruite'");
+    }
+
+
+
+
+    @Override
+    public void attaquer(Cible c, Jeu jeu) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'attaquer'");
     }
 
     

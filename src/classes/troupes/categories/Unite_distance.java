@@ -1,11 +1,11 @@
 package classes.troupes.categories;
 
-import classes.troupes.Troupes;
+import classes.jeu.Camp;
+import classes.troupes.Troupe;
 
-public abstract class Unite_distance extends Troupes{
+public abstract class Unite_distance extends Troupe{
 
-    public Unite_distance(int cout, int attaque, int pv, Double cadence, int temps_production, int portee,int recompenseOr, int recompenseXp, int position, int vitesse, int direction) {
-        super(cout, attaque, pv, cadence, temps_production, portee, recompenseOr, recompenseXp, position, vitesse, direction);
+    public Unite_distance(Camp camp,int position, int cout, int pv, int degats, double cadence,double tempsProd, int recompenseXp, int recompenseOr) {
+        super(camp,position, cout, pv, degats, cadence, tempsProd, recompenseXp, recompenseOr, 120);
     }
-    
 }

@@ -1,9 +1,11 @@
 package SousClassesTourelle.TGrosCout;
 
 import SousClassesTourelle.TgrosCout;
+import classes.jeu.Camp;
 
 public class Catapulte extends TgrosCout {
-    public Catapulte() {
-        super(200, 25, 0.33, 5);
+    public Catapulte(Camp camp, double position, double chrono) {
+        super(camp, position,200, 25, 100, 3, chrono);
     }
 }
+

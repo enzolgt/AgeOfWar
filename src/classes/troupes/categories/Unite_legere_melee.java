@@ -1,11 +1,16 @@
 package classes.troupes.categories;
 
-import classes.troupes.Troupes;
+import classes.jeu.Camp;
+import classes.jeu.Cible;
+import classes.jeu.Jeu;
+import classes.troupes.Troupe;
 
-public abstract class Unite_legere_melee extends Troupes{
+public abstract class Unite_legere_melee extends Troupe{
 
-    public Unite_legere_melee(int cout, int attaque, int pv, Double cadence, int temps_production, int portee,int recompenseOr, int recompenseXp,int position, int vitesse, int direction) {
-        super(cout, attaque, pv, cadence, temps_production, portee, recompenseOr, recompenseXp, position, vitesse, direction);
+    protected Unite_legere_melee(Camp camp,int position, int cout, int pv, int degats, double cadence,double tempsProd, int recompenseXp, int recompenseOr) {
+        super(camp,position, cout, pv, degats, cadence, tempsProd, recompenseXp, recompenseOr, 40);
     }
-    
+
+    @Override
+    public void attaquer(Cible c, Jeu jeu) { c.subirDegats(degats); }
 }

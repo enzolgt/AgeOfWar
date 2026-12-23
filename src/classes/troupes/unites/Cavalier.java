@@ -1,34 +1,20 @@
 package classes.troupes.unites;
 
+import classes.jeu.Camp;
 import classes.jeu.Cible;
+import classes.jeu.Jeu;
 import classes.troupes.categories.Unite_lourde;
 
 public class Cavalier extends Unite_lourde {
 
-    public Cavalier(int position, int vitesse, int direction) {
-        super(120, 35, 160, 2.0, 5, 10, 110, 60, position, vitesse, direction);
+    public Cavalier(Camp camp,int position, int pv, int degats, double cadence,double tempsProd, int recompenseXp, int recompenseOr) {
+        super(camp, position, 120, 160, 35, 2, 5, 60, 110);
     }
-
-
-    
-
-    @Override
-    public void attaquer(Cible cible) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'attaquer'");
-    }
-
-
-
-
     @Override
     public double getPosition() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'getPosition'");
     }
-
-
-
 
     @Override
     public void subirDegats(int degats) {
@@ -36,15 +22,16 @@ public class Cavalier extends Unite_lourde {
         throw new UnsupportedOperationException("Unimplemented method 'subirDegats'");
     }
 
-
-
-
     @Override
     public boolean estDetruite() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'estDetruite'");
     }
 
-    
+    @Override
+    public void attaquer(Cible c, Jeu jeu) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'attaquer'");
+    }  
     
 }

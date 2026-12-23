@@ -1,22 +1,19 @@
 package classes.troupes.unites;
 
+import classes.jeu.Camp;
 import classes.jeu.Cible;
+import classes.jeu.Jeu;
 import classes.troupes.categories.Unite_distance;
 
 public class Lanceur extends Unite_distance {
 
-    public Lanceur(int position, int vitesse, int direction) {
-        super(30, 15, 40, 2.0, 3, 100, 35, 15, position, vitesse, direction);
+    public Lanceur(Camp camp,int position, int pv, int degats, double cadence,double tempsProd, int recompenseXp, int recompenseOr) {
+        super(camp, position, 30, 40, 15, 2, 3, 15, 35);
     }
-
 
     
 
-    @Override
-    public void attaquer(Cible cible) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'attaquer'");
-    }
+     
 
 
 
@@ -43,6 +40,14 @@ public class Lanceur extends Unite_distance {
     public boolean estDetruite() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'estDetruite'");
+    }
+
+
+
+    @Override
+    public void attaquer(Cible c, Jeu jeu) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'attaquer'");
     }
 
     
