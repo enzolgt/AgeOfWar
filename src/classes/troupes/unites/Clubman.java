@@ -13,12 +13,7 @@ public class Clubman extends Unite_legere_melee {
 
     
 
-    @Override
-    public void attaquer(Cible cible) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'attaquer'");
-    }
-
+   
 
 
 
