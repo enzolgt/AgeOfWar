@@ -1,5 +1,6 @@
 package classes.jeu;
 
+import classes.troupes.unites.Clubman;
 import librairies.StdDraw;
 
 public class MoteurJeu {
@@ -22,6 +23,13 @@ public class MoteurJeu {
     }
 
     private void gererClics() {
-        // à remplir à l'étape 2.3
+        while (StdDraw.hasNextKeyTyped()) {
+            char c = StdDraw.nextKeyTyped();
+            if (c == 'a') {
+                jeu.ajouter(new Clubman(Camp.JOUEUR));
+            } else if (c == 'e') {
+                jeu.ajouter(new Clubman(Camp.ADVERSE));
+            }
+        }
     }
 }

@@ -1,8 +1,6 @@
-package classes.epoques;
+package classes.jeu;
 
 import SousClassesTourelle.Tourelle;
-import classes.jeu.Base;
-import classes.jeu.Camp;
 import classes.troupes.Troupe;
 
 public abstract class Epoque {

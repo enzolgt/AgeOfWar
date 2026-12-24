@@ -1,5 +1,6 @@
 package classes.jeu;
 
+import classes.troupes.Troupe;
 import librairies.StdDraw;
 
 public class Vue {
@@ -15,6 +16,7 @@ public class Vue {
         StdDraw.line(0, 150, 1200, 150); // le sol
         dessinerBase(jeu.getBase(Camp.JOUEUR));
         dessinerBase(jeu.getBase(Camp.ADVERSE));
+        dessinerTroupes(jeu);
         StdDraw.show();
     }
 
@@ -36,5 +38,17 @@ public class Vue {
         StdDraw.text(x, 280, "Or : " + b.getor());
         StdDraw.text(x, 300, "XP : " + b.getxp());
 
+    }
+    private void dessinerTroupes(Jeu jeu){
+        //affiche les troupes en bleu pour joueur et rouge pour adversaire
+        for (Troupe t : jeu.getTroupes()) {
+            if (t.getCamp() == Camp.JOUEUR) {
+                StdDraw.setPenColor(StdDraw.BLUE);
+            } else {
+                StdDraw.setPenColor(StdDraw.RED);
+            }
+        StdDraw.filledSquare(t.getPosition(), 165, 15);
+        }
+        StdDraw.setPenColor(StdDraw.BLACK);
     }
 }

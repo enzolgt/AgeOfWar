@@ -12,10 +12,11 @@ public abstract class Troupe implements Cible {
     protected int cout;
     protected double tempsProd;
     protected int recompenseXp,recompenseOr;
-    protected Troupe(Camp camp,int position, int cout, int pv, int degats, double cadence,
+    protected Troupe(Camp camp, double vitesse, int cout, int pv, int degats, double cadence,
                      double tempsProd, int recompenseXp, int recompenseOr, int portee) {
         this.camp = camp;
-        this.position = position;
+        this.vitesse = vitesse;
+        this.position = (camp == Camp.JOUEUR) ? 80 : 1072;
         this.cout = cout;
         this.pv = pv;
         this.degats = degats;
@@ -25,7 +26,23 @@ public abstract class Troupe implements Cible {
         this.recompenseOr = recompenseOr;
         this.portee = portee;
     }
-    public void update(double dt, Jeu jeu){}
-    public void avancer(double dt){}
-    public abstract void attaquer(Cible c, Jeu jeu);
+    public double getPosition() { return position; }
+    public Camp getCamp() { return camp; }
+    public void subirDegats(int d) { pv = Math.max(0, pv - d); }
+    public boolean estDetruite() { return pv <= 0; }
+    public int getCout() { return cout; }
+    public double getTempsProd() { return tempsProd; }
+    public int getRecompenseXp() { return recompenseXp; }
+    public int getRecompenseOr() { return recompenseOr; }
+    public void update(double dt, Jeu jeu){
+        double libre = jeu.distanceLibre(this);
+        avancer(Math.min(dt, libre / vitesse)); //avance d'un pas si il n'y a pas d'obstacle 
+        // sinon s'arrete tant que l'obstacle n'est pas mort
+    }
+    public void avancer(double dt){
+        position += camp.direction() * vitesse * dt;
+    }
+    public void attaquer(Cible c, Jeu jeu){
+        c.subirDegats(degats);
+    }
 }
