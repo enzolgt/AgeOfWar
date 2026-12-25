@@ -23,6 +23,8 @@ public class MoteurJeu {
     }
 
     private void gererClics() {
+        // si a ou e est clique ça rajoute un clubman au joueur ou a l'adversaire
+        //pour tester le deplacement et collision des troupes
         while (StdDraw.hasNextKeyTyped()) {
             char c = StdDraw.nextKeyTyped();
             if (c == 'a') {

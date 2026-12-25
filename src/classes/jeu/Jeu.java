@@ -29,6 +29,19 @@ public class Jeu {
         for (Troupe t : troupes) {
             t.update(dt, this);
         }
+        // on recupere l'or et l'exp quand une troupe du camp adverse est à 0pv
+        for (Troupe t : troupes) {
+            if (t.estDetruite()) {
+                getBase(t.getCamp().adverse()).recevoirRecompense(t.getRecompenseXp(), t.getRecompenseOr());
+            }
+        }
+        // on supprime les troupes à 0 pv
+        for (int i = 0; i < troupes.size(); i++) {
+            if (troupes.get(i).estDetruite()) {
+                troupes.remove(i);
+                i--; // on revérifie cette case
+    }
+}
     }
 
     public void ajouter(Troupe t) { troupes.add(t); }
@@ -57,8 +70,16 @@ public class Jeu {
     }
 
     public Cible cibleDevant(Troupe t) {
-        return null;
+    Cible cible = getBase(t.getCamp().adverse()); // la base par défaut
+    for (Troupe autre : troupes) {
+        if (autre.getCamp() != t.getCamp() && !autre.estDetruite()
+                && Math.abs(autre.getPosition() - t.getPosition())
+                   < Math.abs(cible.getPosition() - t.getPosition())) {
+            cible = autre;
+        }
     }
+    return cible;
+}
     public List<Troupe> getTroupes() { return troupes; }
 
     

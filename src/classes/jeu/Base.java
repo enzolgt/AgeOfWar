@@ -44,8 +44,9 @@ public class Base implements Cible {
     public void vendreTourelle(int slot) {
     }
 
-    public void recevoirRecompense(int xp, int or) {
-
+    public void recevoirRecompense(int gainXp, int gainOr) {
+        xp += gainXp;
+        or += gainOr;
     }
 
     public void update(double dt, Jeu jeu) {

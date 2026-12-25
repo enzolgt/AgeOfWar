@@ -34,11 +34,25 @@ public abstract class Troupe implements Cible {
     public double getTempsProd() { return tempsProd; }
     public int getRecompenseXp() { return recompenseXp; }
     public int getRecompenseOr() { return recompenseOr; }
-    public void update(double dt, Jeu jeu){
-        double libre = jeu.distanceLibre(this);
-        avancer(Math.min(dt, libre / vitesse)); //avance d'un pas si il n'y a pas d'obstacle 
-        // sinon s'arrete tant que l'obstacle n'est pas mort
+
+    public void update(double dt, Jeu jeu) {
+        if (estDetruite()) return;
+
+        chrono = Math.min(chrono + dt, cadence);
+        Cible cible = jeu.cibleDevant(this);
+        double distance = Math.abs(cible.getPosition() - position);
+
+        if (distance <= portee + 0.5) {  // 0.5 : marge sur les arrondis
+            if (chrono >= cadence) {
+                attaquer(cible, jeu);
+                chrono = 0;
+            }
+        } else {
+            //s'arrete tant que l'obsatcle est la
+            position += camp.direction() * Math.min(vitesse * dt, jeu.distanceLibre(this));
+        }
     }
+
     public void avancer(double dt){
         position += camp.direction() * vitesse * dt;
     }
