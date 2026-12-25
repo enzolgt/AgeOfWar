@@ -1,8 +1,6 @@
 package classes.troupes.categories;
 
 import classes.jeu.Camp;
-import classes.jeu.Cible;
-import classes.jeu.Jeu;
 import classes.troupes.Troupe;
 
 public abstract class Unite_legere_melee extends Troupe{

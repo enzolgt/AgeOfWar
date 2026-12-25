@@ -59,4 +59,5 @@ public abstract class Troupe implements Cible {
     public void attaquer(Cible c, Jeu jeu){
         c.subirDegats(degats);
     }
+    public abstract String getImage();
 }

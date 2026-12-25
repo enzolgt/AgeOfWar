@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Queue;
 
 import SousClassesTourelle.Tourelle;
+import classes.epoques.Epoque;
 import classes.troupes.Troupe;
 
 public class Base implements Cible {

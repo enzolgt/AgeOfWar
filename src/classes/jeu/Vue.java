@@ -51,4 +51,23 @@ public class Vue {
         }
         StdDraw.setPenColor(StdDraw.BLACK);
     }
+    private static final String DOSSIER = "ressources/images/";
+
+    public void dessiner(Jeu jeu) {
+        StdDraw.clear();
+
+        // 1. le fond : centre de la fenêtre, pleine taille
+        StdDraw.picture(576, 324, DOSSIER + "fond.png", 1152, 648);
+
+        // 2. les bases
+        StdDraw.picture(80, 225, DOSSIER + "base_joueur.png", 160, 150);
+        StdDraw.picture(1072, 225, DOSSIER + "base_adverse.png", 160, 150);
+
+        // 3. les troupes
+        for (Troupe t : jeu.getTroupes()) {
+            StdDraw.picture(t.getPosition(), 180, DOSSIER + t.getImage(), 40, 60);
+        }
+
+        StdDraw.show();
+}
 }
