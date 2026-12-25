@@ -9,8 +9,9 @@ public class Soldat extends Unite_legere_melee {
         super(camp,  100, 200, 40, 1, 3, 60, 110);
     }
     @Override
-    public String getImage() {
-        return camp == Camp.JOUEUR ? "clubman.png" : "clubman_adverse.png";
-    }
+    protected String getNom() { return "units/cave/melee/walk/cave_melee_walk"; }
+
+    @Override
+    protected int getNbImages() { return 4; }
     
 }

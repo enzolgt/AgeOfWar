@@ -9,7 +9,8 @@ public class Dino extends Unite_lourde{
         super(camp, 60, 90, 20, 2, 4, 25, 50);
     }
     @Override
-    public String getImage() {
-        return camp == Camp.JOUEUR ? "clubman.png" : "clubman_adverse.png";
-    }
+    protected String getNom() { return "units/cave/melee/walk/cave_melee_walk"; }
+
+    @Override
+    protected int getNbImages() { return 4; }
 }

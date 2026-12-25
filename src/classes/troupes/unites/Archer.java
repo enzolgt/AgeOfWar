@@ -9,7 +9,8 @@ public class Archer extends Unite_distance{
         super(camp, 60, 80, 25, 2, 4, 40, 70);
     }
     @Override
-    public String getImage() {
-        return camp == Camp.JOUEUR ? "clubman.png" : "clubman_adverse.png";
-    }
+    protected String getNom() { return "units/cave/melee/walk/cave_melee_walk"; }
+
+    @Override
+    protected int getNbImages() { return 4; }
 }

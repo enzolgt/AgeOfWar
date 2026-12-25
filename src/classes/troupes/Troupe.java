@@ -48,8 +48,11 @@ public abstract class Troupe implements Cible {
                 chrono = 0;
             }
         } else {
-            //s'arrete tant que l'obsatcle est la
-            position += camp.direction() * Math.min(vitesse * dt, jeu.distanceLibre(this));
+            double pas = Math.min(vitesse * dt, jeu.distanceLibre(this));
+            position += camp.direction() * pas;
+            if (pas > 0) {
+                tempsMarche += dt;   // on anime seulement si elle avance
+            }
         }
     }
 
@@ -59,5 +62,13 @@ public abstract class Troupe implements Cible {
     public void attaquer(Cible c, Jeu jeu){
         c.subirDegats(degats);
     }
-    public abstract String getImage();
+    private double tempsMarche = 0;
+
+    protected abstract String getNom();    // début du nom de fichier
+    protected abstract int getNbImages();  // nombre d'images de marche
+
+    public String getImage() {
+        int numero = (int) (tempsMarche / 0.03) % getNbImages() + 1; // de 1 à 43
+        return String.format("%s%04d.png", getNom(), numero);
+    }
 }

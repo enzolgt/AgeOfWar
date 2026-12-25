@@ -9,8 +9,9 @@ public class Lanceur extends Unite_distance {
         super(camp,  30, 40, 15, 2, 3, 15, 35);
     }
     @Override
-    public String getImage() { 
-        return camp == Camp.JOUEUR ? "clubman.png" : "clubman_adverse.png";
-    }
+    protected String getNom() { return "units/cave/melee/walk/cave_melee_walk"; }
+
+    @Override
+    protected int getNbImages() { return 4; }
 
 }

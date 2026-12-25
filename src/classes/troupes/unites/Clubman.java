@@ -9,7 +9,8 @@ public class Clubman extends Unite_legere_melee {
         super(camp, 15, 50, 10, 1.5, 2, 10, 20);
     }
     @Override
-    public String getImage() {
-        return camp == Camp.JOUEUR ? "clubman.png" : "clubman_adverse.png";
-    }
+    protected String getNom() { return "units/cave/melee/walk/cave_melee_walk"; }
+
+    @Override
+    protected int getNbImages() { return 4; }
 }

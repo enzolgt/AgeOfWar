@@ -9,7 +9,8 @@ public class Tank extends Unite_lourde{
         super(camp,  400, 400, 80, 2, 7, 150, 300);
     }
     @Override
-    public String getImage() {
-        return camp == Camp.JOUEUR ? "clubman.png" : "clubman_adverse.png";
-    }
+    protected String getNom() { return "units/cave/melee/walk/cave_melee_walk"; }
+
+    @Override
+    protected int getNbImages() { return 4; }
 }

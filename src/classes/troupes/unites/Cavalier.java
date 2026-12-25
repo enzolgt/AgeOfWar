@@ -9,9 +9,10 @@ public class Cavalier extends Unite_lourde {
         super(camp,  120, 160, 35, 2, 5, 60, 110);
     }
     @Override
-    public String getImage() {
-        return camp == Camp.JOUEUR ? "clubman.png" : "clubman_adverse.png";
-    }
+    protected String getNom() { return "units/cave/melee/walk/cave_melee_walk"; }
+
+    @Override
+    protected int getNbImages() { return 4; }
      
     
 }
