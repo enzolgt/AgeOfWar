@@ -41,7 +41,6 @@ public abstract class Troupe implements Cible {
         chrono = Math.min(chrono + dt, cadence);
         Cible cible = jeu.cibleDevant(this);
         double distance = Math.abs(cible.getPosition() - position);
-
         if (distance <= portee + 0.5) {  // 0.5 : marge sur les arrondis
             if (chrono >= cadence) {
                 attaquer(cible, jeu);
@@ -68,7 +67,7 @@ public abstract class Troupe implements Cible {
     protected abstract int getNbImages();  // nombre d'images de marche
 
     public String getImage() {
-        int numero = (int) (tempsMarche / 0.03) % getNbImages() + 1; // de 1 à 43
+        int numero = (int) (tempsMarche / 0.012) % getNbImages() + 1; // de 1 à 43
         return String.format("%s%04d.png", getNom(), numero);
     }
 }

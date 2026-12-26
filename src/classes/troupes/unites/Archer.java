@@ -9,8 +9,8 @@ public class Archer extends Unite_distance{
         super(camp, 60, 80, 25, 2, 4, 40, 70);
     }
     @Override
-    protected String getNom() { return "units/cave/melee/walk/cave_melee_walk"; }
+    protected String getNom() { return "units/knight/range/walk/knight_range_walk"; }
 
     @Override
-    protected int getNbImages() { return 4; }
+    protected int getNbImages() { return 40; }
 }

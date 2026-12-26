@@ -1,5 +1,6 @@
 package main;
 
+import classes.jeu.Jeu;
 import classes.jeu.MoteurJeu;
 
 /**
@@ -12,5 +13,6 @@ public class Main {
     public static void main(String[] args) {
         MoteurJeu moteur = new MoteurJeu();
         moteur.boucle();
+        
     }
 }

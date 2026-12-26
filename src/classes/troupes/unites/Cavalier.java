@@ -9,10 +9,10 @@ public class Cavalier extends Unite_lourde {
         super(camp,  120, 160, 35, 2, 5, 60, 110);
     }
     @Override
-    protected String getNom() { return "units/cave/melee/walk/cave_melee_walk"; }
+    protected String getNom() { return "units/knight/tank/walk/knight_tank_walk"; }
 
     @Override
-    protected int getNbImages() { return 4; }
+    protected int getNbImages() { return 40; }
      
     
 }

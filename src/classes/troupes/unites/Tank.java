@@ -9,8 +9,8 @@ public class Tank extends Unite_lourde{
         super(camp,  400, 400, 80, 2, 7, 150, 300);
     }
     @Override
-    protected String getNom() { return "units/cave/melee/walk/cave_melee_walk"; }
+    protected String getNom() { return "units/miltary/tank/walk/miltary_tank_walk"; }
 
     @Override
-    protected int getNbImages() { return 4; }
+    protected int getNbImages() { return 10; }
 }

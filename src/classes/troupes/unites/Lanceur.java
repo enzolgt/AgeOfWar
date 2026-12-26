@@ -9,9 +9,9 @@ public class Lanceur extends Unite_distance {
         super(camp,  30, 40, 15, 2, 3, 15, 35);
     }
     @Override
-    protected String getNom() { return "units/cave/melee/walk/cave_melee_walk"; }
+    protected String getNom() { return "units/cave/range/walk/cave_range_walk"; }
 
     @Override
-    protected int getNbImages() { return 4; }
+    protected int getNbImages() { return 43; }
 
 }

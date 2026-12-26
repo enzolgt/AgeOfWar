@@ -9,8 +9,8 @@ public class Sniper extends Unite_distance {
         super(camp,  200, 150, 60, 2.5, 5, 100, 220);
     }
     @Override
-    protected String getNom() { return "units/cave/melee/walk/cave_melee_walk"; }
+    protected String getNom() { return "units/miltary/range/walk/miltary_range_walk"; }
 
     @Override
-    protected int getNbImages() { return 4; }
+    protected int getNbImages() { return 47; }
 }

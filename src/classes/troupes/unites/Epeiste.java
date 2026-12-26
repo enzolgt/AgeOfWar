@@ -9,8 +9,8 @@ public class Epeiste extends Unite_legere_melee {
         super(camp, 30, 100, 20, 1.5, 3, 25, 40);
     }
     @Override
-    protected String getNom() { return "units/cave/melee/walk/cave_melee_walk"; }
+    protected String getNom() { return "units/knight/melee/walk/knight_melee_walk"; }
 
     @Override
-    protected int getNbImages() { return 4; }
+    protected int getNbImages() { return 40; }
 }

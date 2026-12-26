@@ -1,10 +1,12 @@
 package classes.jeu;
 
+import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
-
-import SousClassesTourelle.Tourelle;
 import classes.epoques.Epoque;
+import classes.epoques.Prehistoire;
+import SousClassesTourelle.Tourelle;
 import classes.troupes.Troupe;
 
 public class Base implements Cible {
@@ -27,15 +29,36 @@ public class Base implements Cible {
         this.xp = 0;
         this.revenuParSeconde = 1;
         this.chronoRevenu = 0;
-        // TODO il reste des paramètre a instancier ici
+        this.epoque = new Prehistoire();
+        this.nbEmplacements = 1;
+        this.tourelles = new ArrayList<>();
+        this.fileProduction = new ArrayDeque<>();
+        this.tempsRestantProd = 0.0;
     }
 
     public boolean produire(int rang) {
-        return false;
+        Troupe t = epoque.creerTroupe(rang, camp);
+        int coutt = t.getCout();
+        if (t.getCout() > or) {
+            return false;
+        }
+        or -= coutt;
+        if (fileProduction.isEmpty()) {
+            tempsRestantProd = t.getTempsProd();
+        }
+        fileProduction.add(t);
+        return true;
     }
 
     public boolean evoluer() {
-        return false;
+        Epoque prochaine = epoque.suivante();
+        int seuil = epoque.getSeuilXp();
+        if (xp < seuil || prochaine == null) {
+            return false;
+        }
+        xp -= seuil;
+        epoque = prochaine;
+        return true;
     }
 
     public boolean acheterTourelle(int rang) {
@@ -55,6 +78,19 @@ public class Base implements Cible {
         if (chronoRevenu >= 1) {
             or += revenuParSeconde;
             chronoRevenu -= 1;
+        }
+        if (!fileProduction.isEmpty()) {
+            if (dt < tempsRestantProd) {
+                tempsRestantProd -= dt;
+            } else {
+                tempsRestantProd = 0;
+                if (jeu.distanceLibre(fileProduction.peek()) > 0) {
+                    jeu.ajouter(fileProduction.poll());
+                    if (!fileProduction.isEmpty()) {
+                        tempsRestantProd = fileProduction.peek().getTempsProd(); // relance
+                    }
+                }
+            }
         }
     }
 
@@ -96,5 +132,10 @@ public class Base implements Cible {
     public int getxp() {
         return xp;
     }
+
+    public Epoque getEpoque(){
+        return epoque;
+    }
+    public String getImage() { return epoque.getImageBase(); }
 
 }

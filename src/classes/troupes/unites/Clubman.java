@@ -12,5 +12,5 @@ public class Clubman extends Unite_legere_melee {
     protected String getNom() { return "units/cave/melee/walk/cave_melee_walk"; }
 
     @Override
-    protected int getNbImages() { return 4; }
+    protected int getNbImages() { return 43; }
 }

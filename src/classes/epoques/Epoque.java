@@ -17,4 +17,5 @@ public abstract class Epoque {
 
     public abstract Troupe creerTroupe(int rang, Camp camp);
     public abstract Epoque suivante(); // null si c'est la dernière
+    public abstract String getImageBase();
 }

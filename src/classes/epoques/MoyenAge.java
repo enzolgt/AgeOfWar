@@ -18,4 +18,6 @@ public class MoyenAge extends Epoque {
 
     @Override
     public Epoque suivante() { return new Moderne(); }
+    @Override
+    public String getImageBase() { return "bases/knight/base/base.png"; }
 }

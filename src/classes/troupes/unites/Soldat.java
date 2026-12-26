@@ -9,9 +9,9 @@ public class Soldat extends Unite_legere_melee {
         super(camp,  100, 200, 40, 1, 3, 60, 110);
     }
     @Override
-    protected String getNom() { return "units/cave/melee/walk/cave_melee_walk"; }
+    protected String getNom() { return "units/miltary/melee/walk/miltary_melee_walk"; }
 
     @Override
-    protected int getNbImages() { return 4; }
+    protected int getNbImages() { return 49; }
     
 }

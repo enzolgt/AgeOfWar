@@ -11,7 +11,8 @@ public class Jeu {
     private final List<Troupe> troupes;
     private final List<Projectile> projectiles;
     private static final double ECART = 40;
-    public static final double LARGEUR_MONDE = 2304;
+    public static final double LARGEUR_MONDE = 1900;
+    
 
     public Jeu() {
         this.joueur = new Base(Camp.JOUEUR);

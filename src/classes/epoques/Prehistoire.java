@@ -18,4 +18,6 @@ public class Prehistoire extends Epoque {
 
     @Override
     public Epoque suivante() { return new MoyenAge(); }
+    @Override
+    public String getImageBase() { return "bases/cave/base/base.png"; }
 }

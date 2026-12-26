@@ -18,4 +18,6 @@ public class Moderne extends Epoque {
 
     @Override
     public Epoque suivante() { return null; }
+    @Override
+    public String getImageBase() { return "bases/miltary/base/base.png"; }
 }
