@@ -1,5 +1,9 @@
 package classes.epoques;
 
+import SousClassesTourelle.Tourelle;
+import SousClassesTourelle.FaibleCout.Arbalete;
+import SousClassesTourelle.TGrosCout.Baliste;
+import SousClassesTourelle.TMoyenCout.ChaudronH;
 import classes.jeu.Camp;
 import classes.troupes.*;
 import classes.troupes.unites.Archer;
@@ -15,7 +19,12 @@ public class MoyenAge extends Epoque {
         if (rang == 2) return new Archer(camp);
         return new Cavalier(camp);
     }
-
+    @Override
+    public Tourelle creerTourelle(int rang, Camp camp, double position) {   
+        if (rang == 1) return new Arbalete(camp, position);
+        if (rang == 2) return new ChaudronH(camp, position);
+        return new Baliste(camp, position);
+    }
     @Override
     public Epoque suivante() { return new Moderne(); }
     @Override

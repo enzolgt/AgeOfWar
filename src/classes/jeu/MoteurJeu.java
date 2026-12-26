@@ -30,6 +30,11 @@ public class MoteurJeu {
                 jeu.ajouter(jeu.getBase(Camp.JOUEUR).getEpoque().creerTroupe(1, Camp.JOUEUR));
             } else if (c == 'e') {
                 jeu.ajouter(jeu.getBase(Camp.ADVERSE).getEpoque().creerTroupe(1, Camp.ADVERSE));
+            } else if (c == 't') {
+                Base b = jeu.getBase(Camp.JOUEUR);
+                boolean ok = b.acheterTourelle(1);
+            } else if (c == 'v') {
+                jeu.getBase(Camp.JOUEUR).vendreTourelle(0);
             }
         }
     }

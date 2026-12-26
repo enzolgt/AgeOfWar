@@ -1,5 +1,9 @@
 package classes.epoques;
 
+import SousClassesTourelle.Tourelle;
+import SousClassesTourelle.FaibleCout.LancePierre;
+import SousClassesTourelle.TGrosCout.Catapulte;
+import SousClassesTourelle.TMoyenCout.FrondeLourde;
 import classes.jeu.Camp;
 import classes.troupes.*;
 import classes.troupes.unites.Clubman;
@@ -14,6 +18,12 @@ public class Prehistoire extends Epoque {
         if (rang == 1) return new Clubman(camp);
         if (rang == 2) return new Lanceur(camp);
         return new Dino(camp);
+    }
+    @Override
+    public Tourelle creerTourelle(int rang, Camp camp, double position) {   
+        if (rang == 1) return new LancePierre(camp, position);
+        if (rang == 2) return new FrondeLourde(camp, position);
+        return new Catapulte(camp, position);
     }
 
     @Override

@@ -7,7 +7,7 @@ import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
 
-
+import SousClassesTourelle.Tourelle;
 import classes.troupes.Troupe;
 import librairies.StdDraw;
 
@@ -54,6 +54,8 @@ public class Vue {
         StdDraw.picture(centre, 150,DOSSIER + "background.png", Jeu.LARGEUR_MONDE, 300);
         dessinerBase(jeu.getBase(Camp.JOUEUR));
         dessinerBase(jeu.getBase(Camp.ADVERSE));
+        dessinerTourelles(jeu.getBase(Camp.JOUEUR));
+        dessinerTourelles(jeu.getBase(Camp.ADVERSE));
         
         // troupes
         dessinerTroupes(jeu);
@@ -99,6 +101,17 @@ public class Vue {
         if (souris < 100) cameraX -= 50;
         if (souris > 1052) cameraX += 50;
         cameraX = Math.max(0, Math.min(cameraX, Jeu.LARGEUR_MONDE - 1152));
+    }
+    private void dessinerTourelles(Base b) {
+        double y = 240;                       // hauteur de la première
+        for (Tourelle t : b.getTourelles()) {
+            String chemin = DOSSIER + t.getImage();
+            if (b.getCamp() == Camp.ADVERSE) {
+                chemin = miroir(chemin);
+            }
+            StdDraw.picture(b.getPosition() - cameraX, y, chemin, 60, 40);
+            y += 45;                          // la suivante au-dessus
+        }
     }
 
     

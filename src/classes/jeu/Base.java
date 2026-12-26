@@ -27,7 +27,7 @@ public class Base implements Cible {
         this.pv = pvMax;
         this.or = 50;
         this.xp = 0;
-        this.revenuParSeconde = 1;
+        this.revenuParSeconde = 50;
         this.chronoRevenu = 0;
         this.epoque = new Prehistoire();
         this.nbEmplacements = 1;
@@ -62,10 +62,17 @@ public class Base implements Cible {
     }
 
     public boolean acheterTourelle(int rang) {
-        return false;
+        Tourelle t = epoque.creerTourelle(rang, camp, position);
+        if (tourelles.size() >= nbEmplacements || or < t.getCout()) return false;
+        or -= t.getCout();
+        tourelles.add(t);
+        return true;
     }
 
     public void vendreTourelle(int slot) {
+        if (slot >= 0 && slot < tourelles.size()) {
+            or += tourelles.remove(slot).prixRevente();
+        }
     }
 
     public void recevoirRecompense(int gainXp, int gainOr) {
@@ -91,6 +98,9 @@ public class Base implements Cible {
                     }
                 }
             }
+        }
+        for (Tourelle t : tourelles) {
+            t.update(dt, jeu);
         }
     }
 
@@ -137,5 +147,6 @@ public class Base implements Cible {
         return epoque;
     }
     public String getImage() { return epoque.getImageBase(); }
+    public List<Tourelle> getTourelles() { return tourelles; }
 
 }

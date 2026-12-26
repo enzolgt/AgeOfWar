@@ -1,6 +1,4 @@
 package main;
-
-import classes.jeu.Jeu;
 import classes.jeu.MoteurJeu;
 
 /**
