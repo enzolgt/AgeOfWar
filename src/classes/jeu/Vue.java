@@ -4,6 +4,7 @@ import classes.troupes.Troupe;
 import librairies.StdDraw;
 
 public class Vue {
+    private static final String DOSSIER = "src/ressources/images/images/";
     public Vue() { // prépare la fenêtre une seule fois
         StdDraw.setCanvasSize(1200, 600);
         StdDraw.setXscale(0, 1200);
@@ -12,24 +13,18 @@ public class Vue {
     }
 
     public void dessiner(Jeu jeu) {
+        deplacerCamera();
         StdDraw.clear();
 
-        // 1. le fond : centre de la fenêtre, pleine taille
+        // ciel : fixe
         StdDraw.picture(576, 324, DOSSIER + "blue_sky.png", 1152, 648);
-        StdDraw.picture(576, 324, DOSSIER + "background.png", 1152, 648);
 
-        // 2. les bases
-        
-
-        // 3. les troupes
-        
-
-        StdDraw.show();
-
-        StdDraw.clear();
-        StdDraw.line(0, 150, 1200, 150); // le sol
+        // décor : deux images côte à côte
+        StdDraw.picture(Jeu.LARGEUR_MONDE / 2 - cameraX, 150,DOSSIER + "background.png", Jeu.LARGEUR_MONDE, 300);
         dessinerBase(jeu.getBase(Camp.JOUEUR));
         dessinerBase(jeu.getBase(Camp.ADVERSE));
+        
+        // troupes
         dessinerTroupes(jeu);
         StdDraw.show();
     }
@@ -37,10 +32,9 @@ public class Vue {
     private void dessinerBase(Base b) {
         double x = b.getPosition();
 
-        // la base
-        StdDraw.picture(80, 225, DOSSIER + "base_joueur.png", 160, 150);
-        StdDraw.picture(1072, 225, DOSSIER + "base_adverse.png", 160, 150);
-
+        // bases
+        StdDraw.picture(b.getPosition() - cameraX, 225,DOSSIER + "bases/cave/base/base.png", 160, 150);
+        
         // la barre de pv
         double ratio = b.getpv() / b.getpvMax();
         double largeur = 80 * ratio;
@@ -56,19 +50,21 @@ public class Vue {
     private void dessinerTroupes(Jeu jeu){
         //affiche les troupes en bleu pour joueur et rouge pour adversaire
         for (Troupe t : jeu.getTroupes()) {
-            StdDraw.picture(t.getPosition(), 180, DOSSIER + t.getImage(), 40, 60);
-        }
-        for (Troupe t : jeu.getTroupes()) {
             if (t.getCamp() == Camp.JOUEUR) {
-                StdDraw.setPenColor(StdDraw.BLUE);
+                StdDraw.picture(t.getPosition(), 180, DOSSIER + t.getImage(), 40, 60);
             } else {
-                StdDraw.setPenColor(StdDraw.RED);
+                StdDraw.picture(t.getPosition(), 180, DOSSIER + t.getImage(), 40, 60);
             }
-        StdDraw.filledSquare(t.getPosition(), 165, 15);
         }
-        StdDraw.setPenColor(StdDraw.BLACK);
     }
-    private static final String DOSSIER = "ressources/images/";
+    private double cameraX = 0;   // bord gauche de la partie visible
+
+    private void deplacerCamera() {
+        double souris = StdDraw.mouseX();
+        if (souris < 100) cameraX -= 15;
+        if (souris > 1052) cameraX += 15;
+        cameraX = Math.max(0, Math.min(cameraX, Jeu.LARGEUR_MONDE - 1152));
+    }
 
     
 }

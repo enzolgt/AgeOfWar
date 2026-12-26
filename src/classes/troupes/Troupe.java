@@ -16,7 +16,7 @@ public abstract class Troupe implements Cible {
                      double tempsProd, int recompenseXp, int recompenseOr, int portee) {
         this.camp = camp;
         this.vitesse = vitesse;
-        this.position = (camp == Camp.JOUEUR) ? 80 : 1072;
+        this.position = (camp == Camp.JOUEUR) ? 80 : Jeu.LARGEUR_MONDE - 80;
         this.cout = cout;
         this.pv = pv;
         this.degats = degats;

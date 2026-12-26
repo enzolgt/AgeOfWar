@@ -18,9 +18,9 @@ public class Base implements Cible {
     private Queue<Troupe> fileProduction;
     private double tempsRestantProd;
 
-    public Base(Camp camp, double position) {
+    public Base(Camp camp) {
         this.camp = camp;
-        this.position = position;
+        this.position = (camp == Camp.JOUEUR) ? 80 : Jeu.LARGEUR_MONDE - 80;
         this.pvMax = 500;
         this.pv = pvMax;
         this.or = 50;
